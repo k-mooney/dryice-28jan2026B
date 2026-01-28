@@ -1,0 +1,46 @@
+name: mytestproject
+version: 2
+projectReferences: 
+resources: 
+  - name: .classpath
+    type: com.ibm.rational.test.lt.classpath
+    dependencies: 
+      - path: /mytestproject/src
+        type: javaClasspath
+  - name: Schbrr.testsuite
+    type: com.ibm.rational.test.lt.schedule
+    version: 11.0.7.0
+    properties: 
+      description: 'Stages:
+
+	users=5; duration=Run Until Finished
+
+User Group 1: Group Size 100.0 percent
+
+	Test(s): blueridgeroad
+
+'
+      name: Schbrr
+      type: com.ibm.rational.test.common.schedule.Schedule
+      uid: A1F0FC7A335CE120D75EB63431386638
+    dependencies: 
+      - path: /mytestproject/blueridgeroad.testsuite
+        type: scheduleInvokedTest
+  - name: blueridgeroad.recdata
+  - name: blueridgeroad.recsession
+    type: com.ibm.rational.test.lt.recsession
+    dependencies: 
+      - path: /mytestproject/blueridgeroad.recdata
+        type: recsessionRecdata
+  - name: blueridgeroad.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 11.0.7.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1F0FC7A1AE1F130D75EB63431386638
+    dependencies: 
+      - path: /mytestproject/blueridgeroad.recsession
+        type: testRecsession
+  - name: src
+    resources: 
